@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PromptTune AI</title>
+<style>
+body {
+  background:#0f0f0f;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:40px;
+}
+input,select,button {
+  padding:10px;
+  margin:10px;
+  width:250px;
+}
+button {
+  background:purple;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+#result {
+  margin-top:20px;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+
+<h1>🎵 PromptTune AI</h1>
+
+<input type="text" id="topic" placeholder="Enter Topic"><br>
+
+<select id="mood">
+<option>Emotional</option>
+<option>Energetic</option>
+<option>Romantic</option>
+<option>Bhakti</option>
+</select><br>
+
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Sanskrit</option>
+</select><br>
+
+<button onclick="generate()">Generate</button>
+
+<div id="result"></div>
+
+<script>
+async function generate() {
+  const topic = document.getElementById("topic").value;
+  const mood = document.getElementById("mood").value;
+  const language = document.getElementById("language").value;
+
+  document.getElementById("result").innerText = "Generating...";
+
+  const response = await fetch("/api/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ topic, mood, language })
+  });
+
+  const data = await response.json();
+  document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
